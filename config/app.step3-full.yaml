@@ -1,0 +1,75 @@
+# Air Carrier front center. Advana FM step 3 of 3: full function.
+#
+# Everything the source deployment does, except the MCP host. Turn lines on
+# one group at a time, redeploy, and check the named page before the next
+# group. Each group lists the probe result it depends on.
+#
+# The app deployment also needs, outside this file:
+#   user authorization scope `sql` on the app (on-behalf-of user token).
+#       Without it the work queue and saved runs are read only and say why.
+#   Can query on each serving endpoint named below, for the app's service
+#       principal.
+command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+env:
+  # ---- Group A. Where the tables are. Same three values as step 2.
+  - name: AIRCARRIER_CATALOG
+    value: hive_metastore
+  - name: AIRCARRIER_SCHEMA
+    value: REPLACE_WITH_SCHEMA
+  - name: AIRCARRIER_STORE_PREFIX
+    value: aircarrier_
+  - name: DATABRICKS_WAREHOUSE_ID
+    value: REPLACE_WITH_WAREHOUSE_ID
+
+  # ---- Group B. Pages read their documents from the backend, not from data/.
+  # Needs: table <prefix>serving_doc and the 23 views <prefix>v_doc_<name>
+  # (backend/ddl_reference/publish_serving_docs.py), SELECT on each view.
+  # The setting is named uc for history. It works on a Hive database too.
+  # Check: every page still renders; the footer shows the catalog name.
+  - name: AIRCARRIER_DATA_BACKEND
+    value: uc
+
+  # ---- Group C. Runs and decisions are saved.
+  # Needs: the 17 harness tables (backend/ddl_reference/harness_ddl.sql and
+  # harness_authority.sql), the user authorization scope sql, and either
+  #   (1) probe WH-07 PASS (BEGIN ATOMIC works on this warehouse), or
+  #   (2) the two atomic blocks rewritten as BACKEND_CONTRACT.md section 5
+  #       describes.
+  # Check: /runs shows "delta"; a run started on /variances is still listed
+  # after the app restarts.
+  - name: AIRCARRIER_SI_PERSIST
+    value: delta
+
+  # ---- Group D. Models. Endpoint names from probe MS-01. All in boundary.
+  # agent: needs function tools on chat completions (probe MS-03).
+  # checker: a different model family from reasoning, if two exist.
+  # Check: /ask answers in sentences with citations, not search hits only.
+  - name: AIRCARRIER_SI_MODELS
+    value: "on"
+  - name: AIRCARRIER_AGENT_MODEL
+    value: REPLACE_WITH_CHAT_ENDPOINT
+  - name: AIRCARRIER_AGENT_FALLBACKS
+    value: ""
+  - name: AIRCARRIER_REASONING_MODEL
+    value: REPLACE_WITH_CHAT_ENDPOINT
+  - name: AIRCARRIER_REASONING_FALLBACKS
+    value: ""
+  - name: AIRCARRIER_CHECKER_MODEL
+    value: REPLACE_WITH_SECOND_CHAT_ENDPOINT
+  - name: AIRCARRIER_CHECKER_FALLBACKS
+    value: ""
+
+  # ---- Group E. Files. Both are Unity Catalog volume paths in the source.
+  # Needs: probe ST-01 PASS (volumes exist) and WRITE VOLUME for the app's
+  # service principal on the capture volume. If volumes do not exist yet,
+  # leave both lines out: search uses the index shipped in data/kb and
+  # Answer a question reports that nothing was stored. The replacement for a
+  # workspace without volumes is in BACKEND_CONTRACT.md section 6.
+  # - name: AIRCARRIER_KB_DIR
+  #   value: /Volumes/REPLACE_CATALOG/REPLACE_SCHEMA/aircarrier_extracted/kb
+  # - name: AIRCARRIER_CAPTURE_VOLUME
+  #   value: /Volumes/REPLACE_CATALOG/REPLACE_SCHEMA/aircarrier_captures
+
+  # ---- Not carried to Advana FM: the MCP host and the MCP creator.
+  - name: AIRCARRIER_ASK_VIA_MCP
+    value: "0"

@@ -1,0 +1,22 @@
+# Air Carrier front UI paste kit: commands. Keep this in its own notebook cell.
+# Remove the # in front of one command, run the cell, put the # back.
+KIT_DIR = ""   # leave blank: the kit folder is "_kit" beside this notebook
+import os
+if not KIT_DIR:
+    try:
+        _p = dbutils.notebook.entry_point.getDbutils().notebook().getContext().notebookPath().get()
+        KIT_DIR = os.path.join(os.path.dirname(_p if _p.startswith("/Workspace") else "/Workspace" + _p), "_kit")
+    except Exception:
+        KIT_DIR = os.path.join(os.getcwd(), "_kit")
+exec(open(os.path.join(KIT_DIR, "kit_runtime.py"), encoding="utf-8").read())
+status()                                   # what has arrived, which units are still needed
+# reuse('/Workspace/path/to/legacy/app')    # take files a legacy folder already has, byte for byte
+# finish()                                  # write the folder advana-fm-front-ui beside this notebook
+# finish('/Workspace/path/target', if_exists='set_aside')
+# --- merging with a legacy version ---
+# reconcile('/Workspace/path/to/legacy')    # scan, sort every file into a bucket, write _kit/LEDGER.md
+# decide('1a2b3c4d', 'keep_legacy', 'has the working Hive connection')   # or take_new, set_aside, merged, defer
+# batch = apply(auto=True)                  # carry out everything that needs no decision, at most 40 files
+# batch = apply(ids=['1a2b3c4d'])           # carry out named entries
+# rollback('b20261201_203000')              # undo one batch
+# check()                                   # compile every .py and compare the app root with the manifest

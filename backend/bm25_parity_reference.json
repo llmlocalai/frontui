@@ -1,0 +1,1009 @@
+{
+ "what": "BM25 parity reference",
+ "index": "app/data/kb/lexical.json",
+ "chunks": 2796,
+ "avg_len": 151.24892703862662,
+ "k1": 1.5,
+ "b": 0.75,
+ "idf": "ln(1 + (N - df + 0.5) / (df + 0.5))",
+ "score": "sum over query terms of idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * dl / avg_len))",
+ "indexed_text": "for each chunk: text + ' ' + heading + ' ' + ' '.join(legends)  (verified: this reproduces every length and term count in lexical.json)",
+ "tokenizer": "regex [A-Za-z0-9][A-Za-z0-9\\-/\\.]* , lower-cased, tokens of length 1 dropped, query terms de-duplicated",
+ "queries": [
+  {
+   "query": "advance procurement",
+   "terms": [
+    "advance",
+    "procurement"
+   ],
+   "top10": [
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0177:01",
+     "score": 9.129914
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0179:01",
+     "score": 8.597117
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0179:00",
+     "score": 8.567616
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0204:00",
+     "score": 8.472315
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0344:00",
+     "score": 8.435123
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0177:02",
+     "score": 8.362823
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0343:00",
+     "score": 8.331085
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0095:00",
+     "score": 8.31379
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0382:00",
+     "score": 8.272752
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0381:00",
+     "score": 7.97411
+    }
+   ]
+  },
+  {
+   "query": "cost cap",
+   "terms": [
+    "cap",
+    "cost"
+   ],
+   "top10": [
+    {
+     "chunk_id": "91d338a069b1b0c9:0011:03",
+     "score": 7.76978
+    },
+    {
+     "chunk_id": "91d338a069b1b0c9:0011:02",
+     "score": 7.351364
+    },
+    {
+     "chunk_id": "8cd883c80f0c57bd:0010:01",
+     "score": 7.338618
+    },
+    {
+     "chunk_id": "8cd883c80f0c57bd:0014:01",
+     "score": 7.304566
+    },
+    {
+     "chunk_id": "28e8df417b37a803:0043:00",
+     "score": 7.303844
+    },
+    {
+     "chunk_id": "8cd883c80f0c57bd:0041:01",
+     "score": 7.235471
+    },
+    {
+     "chunk_id": "8cd883c80f0c57bd:0020:00",
+     "score": 7.211957
+    },
+    {
+     "chunk_id": "91d338a069b1b0c9:0011:04",
+     "score": 7.163793
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0001:20",
+     "score": 6.841533
+    },
+    {
+     "chunk_id": "28e8df417b37a803:0010:01",
+     "score": 6.834259
+    }
+   ]
+  },
+  {
+   "query": "N00024-15-C-2114",
+   "terms": [
+    "n00024-15-c-2114"
+   ],
+   "top10": [
+    {
+     "chunk_id": "02a57ce120b0dd9d:0003:16",
+     "score": 5.631147
+    },
+    {
+     "chunk_id": "1b96077fc60550c1:0033:00",
+     "score": 5.387828
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0003:19",
+     "score": 5.214508
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0006:01",
+     "score": 5.099673
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0001:05",
+     "score": 5.083679
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0005:08",
+     "score": 4.914151
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0005:12",
+     "score": 4.914151
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0009:16",
+     "score": 4.899299
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0010:07",
+     "score": 4.812034
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0011:13",
+     "score": 4.727824
+    }
+   ]
+  },
+  {
+   "query": "N00024-09-C-2116",
+   "terms": [
+    "n00024-09-c-2116"
+   ],
+   "top10": [
+    {
+     "chunk_id": "02a57ce120b0dd9d:0005:12",
+     "score": 6.495279
+    },
+    {
+     "chunk_id": "1d2450069f21d572:0032:00",
+     "score": 6.265861
+    },
+    {
+     "chunk_id": "98b141f55c3eba9a:0038:00",
+     "score": 6.252869
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0012:05",
+     "score": 5.796195
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0006:02",
+     "score": 5.736479
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0003:16",
+     "score": 5.238278
+    },
+    {
+     "chunk_id": "22c2b625d0a92aed:0004:05",
+     "score": 5.202135
+    },
+    {
+     "chunk_id": "1b96077fc60550c1:0031:00",
+     "score": 5.079467
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0001:04",
+     "score": 4.773921
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0006:01",
+     "score": 4.743883
+    }
+   ]
+  },
+  {
+   "query": "subsequent full funding",
+   "terms": [
+    "full",
+    "funding",
+    "subsequent"
+   ],
+   "top10": [
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0095:01",
+     "score": 16.835967
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0240:00",
+     "score": 16.308143
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0137:00",
+     "score": 15.649502
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0240:01",
+     "score": 15.63149
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0204:01",
+     "score": 13.741046
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0489:01",
+     "score": 12.914577
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0349:01",
+     "score": 12.853445
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0345:01",
+     "score": 12.745619
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0095:00",
+     "score": 12.742165
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0204:00",
+     "score": 12.725534
+    }
+   ]
+  },
+  {
+   "query": "P-5c ship cost analysis",
+   "terms": [
+    "analysis",
+    "cost",
+    "p-5c",
+    "ship"
+   ],
+   "top10": [
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0197:00",
+     "score": 11.218736
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0327:00",
+     "score": 10.553147
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0401:00",
+     "score": 10.524616
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0435:00",
+     "score": 10.263153
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0445:00",
+     "score": 10.159476
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0475:00",
+     "score": 10.124414
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0485:00",
+     "score": 10.075693
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0465:00",
+     "score": 9.839279
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0481:00",
+     "score": 9.710678
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0413:00",
+     "score": 9.70761
+    }
+   ]
+  },
+  {
+   "query": "CVN-79 delivery date",
+   "terms": [
+    "cvn-79",
+    "date",
+    "delivery"
+   ],
+   "top10": [
+    {
+     "chunk_id": "91d338a069b1b0c9:0015:01",
+     "score": 7.817804
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0002:09",
+     "score": 7.457262
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0002:10",
+     "score": 7.316801
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0012:17",
+     "score": 7.029503
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0005:05",
+     "score": 6.656811
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0001:08",
+     "score": 6.26058
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0001:23",
+     "score": 6.216663
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0001:07",
+     "score": 6.011679
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0286:01",
+     "score": 5.688816
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0288:01",
+     "score": 5.641757
+    }
+   ]
+  },
+  {
+   "query": "Carrier Replacement Program",
+   "terms": [
+    "carrier",
+    "program",
+    "replacement"
+   ],
+   "top10": [
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0094:00",
+     "score": 10.250917
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0102:00",
+     "score": 9.763925
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0132:00",
+     "score": 9.285362
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0107:00",
+     "score": 9.195898
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0039:00",
+     "score": 9.115837
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0113:00",
+     "score": 9.071221
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0100:00",
+     "score": 8.897648
+    },
+    {
+     "chunk_id": "1d2450069f21d572:0051:01",
+     "score": 8.790339
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0109:00",
+     "score": 8.754567
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0130:00",
+     "score": 8.714529
+    }
+   ]
+  },
+  {
+   "query": "SECNAV cost limitation baseline",
+   "terms": [
+    "baseline",
+    "cost",
+    "limitation",
+    "secnav"
+   ],
+   "top10": [
+    {
+     "chunk_id": "02a57ce120b0dd9d:0010:03",
+     "score": 16.562182
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0005:14",
+     "score": 15.032903
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0001:09",
+     "score": 14.095979
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0005:04",
+     "score": 13.474538
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0002:15",
+     "score": 12.982705
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0009:00",
+     "score": 12.962281
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0002:08",
+     "score": 11.510545
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0002:05",
+     "score": 11.250647
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0003:07",
+     "score": 11.028047
+    },
+    {
+     "chunk_id": "addbaf2038fcf765:0001:02",
+     "score": 10.950273
+    }
+   ]
+  },
+  {
+   "query": "outfitting and post delivery",
+   "terms": [
+    "and",
+    "delivery",
+    "outfitting",
+    "post"
+   ],
+   "top10": [
+    {
+     "chunk_id": "28e8df417b37a803:0043:01",
+     "score": 13.345158
+    },
+    {
+     "chunk_id": "28e8df417b37a803:0025:02",
+     "score": 12.442963
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0447:02",
+     "score": 12.230356
+    },
+    {
+     "chunk_id": "28e8df417b37a803:0043:02",
+     "score": 11.739248
+    },
+    {
+     "chunk_id": "fd82ccc22232b402:0005:07",
+     "score": 11.719128
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0005:24",
+     "score": 10.405553
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0447:00",
+     "score": 10.181325
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0489:02",
+     "score": 10.013971
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0427:02",
+     "score": 9.430117
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0409:02",
+     "score": 9.346314
+    }
+   ]
+  },
+  {
+   "query": "government furnished equipment",
+   "terms": [
+    "equipment",
+    "furnished",
+    "government"
+   ],
+   "top10": [
+    {
+     "chunk_id": "02a57ce120b0dd9d:0008:05",
+     "score": 12.050761
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0185:01",
+     "score": 11.467523
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0008:19",
+     "score": 10.67393
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0329:01",
+     "score": 10.464888
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0498:03",
+     "score": 10.40272
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0008:18",
+     "score": 10.37622
+    },
+    {
+     "chunk_id": "fd82ccc22232b402:0005:02",
+     "score": 10.232466
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0205:01",
+     "score": 9.971595
+    },
+    {
+     "chunk_id": "fd82ccc22232b402:0005:00",
+     "score": 9.753468
+    },
+    {
+     "chunk_id": "1ccf0c73de8a0008:0031:01",
+     "score": 9.519853
+    }
+   ]
+  },
+  {
+   "query": "EMALS",
+   "terms": [
+    "emals"
+   ],
+   "top10": [
+    {
+     "chunk_id": "1d2450069f21d572:0036:00",
+     "score": 5.462594
+    },
+    {
+     "chunk_id": "1d2450069f21d572:0075:00",
+     "score": 5.330255
+    },
+    {
+     "chunk_id": "98b141f55c3eba9a:0042:01",
+     "score": 5.201888
+    },
+    {
+     "chunk_id": "1b96077fc60550c1:0050:00",
+     "score": 5.147172
+    },
+    {
+     "chunk_id": "98b141f55c3eba9a:0048:00",
+     "score": 5.134546
+    },
+    {
+     "chunk_id": "1b96077fc60550c1:0030:00",
+     "score": 5.133508
+    },
+    {
+     "chunk_id": "1d2450069f21d572:0057:01",
+     "score": 5.113639
+    },
+    {
+     "chunk_id": "1d2450069f21d572:0036:01",
+     "score": 5.093595
+    },
+    {
+     "chunk_id": "1b96077fc60550c1:0028:00",
+     "score": 5.024707
+    },
+    {
+     "chunk_id": "1d2450069f21d572:0039:00",
+     "score": 5.014578
+    }
+   ]
+  },
+  {
+   "query": "Advanced Arresting Gear",
+   "terms": [
+    "advanced",
+    "arresting",
+    "gear"
+   ],
+   "top10": [
+    {
+     "chunk_id": "1b96077fc60550c1:0042:00",
+     "score": 16.906756
+    },
+    {
+     "chunk_id": "1d2450069f21d572:0037:00",
+     "score": 15.228401
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0001:16",
+     "score": 14.730481
+    },
+    {
+     "chunk_id": "1d2450069f21d572:0036:00",
+     "score": 14.283131
+    },
+    {
+     "chunk_id": "98b141f55c3eba9a:0044:00",
+     "score": 13.825433
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0123:00",
+     "score": 13.768258
+    },
+    {
+     "chunk_id": "8cd883c80f0c57bd:0004:00",
+     "score": 13.180878
+    },
+    {
+     "chunk_id": "980db3c2572108aa:0068:00",
+     "score": 13.14114
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0162:00",
+     "score": 12.11175
+    },
+    {
+     "chunk_id": "1d2450069f21d572:0008:00",
+     "score": 12.009106
+    }
+   ]
+  },
+  {
+   "query": "total obligation authority",
+   "terms": [
+    "authority",
+    "obligation",
+    "total"
+   ],
+   "top10": [
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0500:01",
+     "score": 10.111335
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0173:02",
+     "score": 9.364988
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0263:02",
+     "score": 8.822321
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0419:01",
+     "score": 8.78837
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0427:01",
+     "score": 8.721248
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0433:01",
+     "score": 8.721248
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0383:01",
+     "score": 8.622464
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0489:02",
+     "score": 8.261882
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0297:01",
+     "score": 8.160315
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0461:01",
+     "score": 8.102412
+    }
+   ]
+  },
+  {
+   "query": "program acquisition unit cost",
+   "terms": [
+    "acquisition",
+    "cost",
+    "program",
+    "unit"
+   ],
+   "top10": [
+    {
+     "chunk_id": "98b141f55c3eba9a:0026:00",
+     "score": 10.582051
+    },
+    {
+     "chunk_id": "1d2450069f21d572:0024:00",
+     "score": 10.475843
+    },
+    {
+     "chunk_id": "1d2450069f21d572:0025:00",
+     "score": 10.475801
+    },
+    {
+     "chunk_id": "98b141f55c3eba9a:0025:00",
+     "score": 10.378653
+    },
+    {
+     "chunk_id": "1d2450069f21d572:0020:00",
+     "score": 9.794906
+    },
+    {
+     "chunk_id": "1b96077fc60550c1:0004:00",
+     "score": 9.775109
+    },
+    {
+     "chunk_id": "1b96077fc60550c1:0023:00",
+     "score": 9.684674
+    },
+    {
+     "chunk_id": "1b96077fc60550c1:0003:01",
+     "score": 9.657336
+    },
+    {
+     "chunk_id": "1b96077fc60550c1:0022:00",
+     "score": 9.621229
+    },
+    {
+     "chunk_id": "1d2450069f21d572:0004:00",
+     "score": 9.354191
+    }
+   ]
+  },
+  {
+   "query": "then-year dollars",
+   "terms": [
+    "dollars",
+    "then-year"
+   ],
+   "top10": [
+    {
+     "chunk_id": "91d338a069b1b0c9:0014:00",
+     "score": 9.995378
+    },
+    {
+     "chunk_id": "91d338a069b1b0c9:0010:03",
+     "score": 9.760791
+    },
+    {
+     "chunk_id": "1b96077fc60550c1:0045:00",
+     "score": 8.713448
+    },
+    {
+     "chunk_id": "1b96077fc60550c1:0044:00",
+     "score": 8.6391
+    },
+    {
+     "chunk_id": "28e8df417b37a803:0005:01",
+     "score": 8.056057
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0005:04",
+     "score": 7.595526
+    },
+    {
+     "chunk_id": "91d338a069b1b0c9:0027:01",
+     "score": 6.764167
+    },
+    {
+     "chunk_id": "554a0298f2b95dc6:0003:01",
+     "score": 6.467825
+    },
+    {
+     "chunk_id": "91d338a069b1b0c9:0013:00",
+     "score": 6.374732
+    },
+    {
+     "chunk_id": "98b141f55c3eba9a:0003:00",
+     "score": 5.415659
+    }
+   ]
+  },
+  {
+   "query": "Huntington Ingalls Newport News",
+   "terms": [
+    "huntington",
+    "ingalls",
+    "newport",
+    "news"
+   ],
+   "top10": [
+    {
+     "chunk_id": "1d2450069f21d572:0032:00",
+     "score": 28.236225
+    },
+    {
+     "chunk_id": "98b141f55c3eba9a:0038:00",
+     "score": 28.206227
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0097:00",
+     "score": 25.387223
+    },
+    {
+     "chunk_id": "980db3c2572108aa:0108:01",
+     "score": 21.269285
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0003:17",
+     "score": 20.228677
+    },
+    {
+     "chunk_id": "91d338a069b1b0c9:0026:00",
+     "score": 19.254956
+    },
+    {
+     "chunk_id": "98b141f55c3eba9a:0041:02",
+     "score": 17.941189
+    },
+    {
+     "chunk_id": "1d2450069f21d572:0035:01",
+     "score": 17.618274
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0138:00",
+     "score": 17.593263
+    },
+    {
+     "chunk_id": "28e8df417b37a803:0046:02",
+     "score": 17.406007
+    }
+   ]
+  },
+  {
+   "query": "RS20643",
+   "terms": [
+    "rs20643"
+   ],
+   "top10": [
+    {
+     "chunk_id": "91d338a069b1b0c9:0001:00",
+     "score": 8.600617
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0002:01",
+     "score": 7.221241
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0001:05",
+     "score": 6.475618
+    },
+    {
+     "chunk_id": "91d338a069b1b0c9:0002:02",
+     "score": 6.433044
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0001:09",
+     "score": 6.363317
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0005:04",
+     "score": 6.061117
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0001:16",
+     "score": 5.620143
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0006:07",
+     "score": 5.282194
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0002:02",
+     "score": 5.098696
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0001:07",
+     "score": 4.927518
+    }
+   ]
+  },
+  {
+   "query": "estimate at completion",
+   "terms": [
+    "at",
+    "completion",
+    "estimate"
+   ],
+   "top10": [
+    {
+     "chunk_id": "a94563a9021fbe35:0071:01",
+     "score": 11.13609
+    },
+    {
+     "chunk_id": "28e8df417b37a803:0024:00",
+     "score": 9.909612
+    },
+    {
+     "chunk_id": "8cd883c80f0c57bd:0027:00",
+     "score": 9.81052
+    },
+    {
+     "chunk_id": "a94563a9021fbe35:0077:01",
+     "score": 9.370918
+    },
+    {
+     "chunk_id": "77ffea5d8049dc37:0002:03",
+     "score": 8.542461
+    },
+    {
+     "chunk_id": "a94563a9021fbe35:0009:01",
+     "score": 8.295034
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0004:21",
+     "score": 7.728578
+    },
+    {
+     "chunk_id": "02a57ce120b0dd9d:0006:05",
+     "score": 7.394961
+    },
+    {
+     "chunk_id": "1d2450069f21d572:0033:03",
+     "score": 7.365227
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0428:01",
+     "score": 7.28662
+    }
+   ]
+  },
+  {
+   "query": "shipbuilding and conversion navy",
+   "terms": [
+    "and",
+    "conversion",
+    "navy",
+    "shipbuilding"
+   ],
+   "top10": [
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0039:00",
+     "score": 9.626995
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0041:00",
+     "score": 9.595402
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0001:00",
+     "score": 9.429009
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0497:03",
+     "score": 9.291442
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0016:00",
+     "score": 9.205555
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0015:00",
+     "score": 8.982672
+    },
+    {
+     "chunk_id": "28e8df417b37a803:0046:02",
+     "score": 8.815261
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0037:00",
+     "score": 8.808255
+    },
+    {
+     "chunk_id": "bb2e90fd1d91a0bc:0038:00",
+     "score": 8.568051
+    },
+    {
+     "chunk_id": "98b141f55c3eba9a:0066:02",
+     "score": 8.468417
+    }
+   ]
+  }
+ ]
+}

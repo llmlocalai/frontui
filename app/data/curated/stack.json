@@ -1,0 +1,448 @@
+{
+ "as_of": "2026-11-22",
+ "solution": {
+  "lede": "An MCP server creator, domain MCP servers, an agent orchestration environment and a financial-control layer. The seven capabilities below are the parts of these four layers.",
+  "layers": [
+   {
+    "n": 4,
+    "key": "control",
+    "name": "Financial-control layer",
+    "what": "Decides what is true and who may act. No model in it.",
+    "href": "#control",
+    "parts": [
+     "Exact decimal analysis",
+     "Tie-outs to source",
+     "Provenance to the page",
+     "Gate, four routes",
+     "Authority in Unity Catalog"
+    ]
+   },
+   {
+    "n": 3,
+    "key": "agents",
+    "name": "Agent orchestration environment",
+    "what": "Where people and agents work the questions.",
+    "href": "/mission",
+    "parts": [
+     "This front center, 22 pages",
+     "Four specialist agents",
+     "Six-stage workflow",
+     "MCP host across three servers"
+    ]
+   },
+   {
+    "n": 2,
+    "key": "servers",
+    "name": "Domain MCP servers",
+    "what": "Cited access to documents, records and the registers.",
+    "href": "#capabilities",
+    "parts": [
+     "docs · 11 tools",
+     "analyst · 12",
+     "ops · 7",
+     "hub · 16",
+     "bakehouse · 7 (repository)"
+    ]
+   },
+   {
+    "n": 1,
+    "key": "creator",
+    "name": "MCP A Creator",
+    "what": "Builds a tested, governed MCP server from a question and a table.",
+    "href": "#capabilities",
+    "parts": [
+     "10 tools",
+     "Skills carry the judgment",
+     "Generators write the code",
+     "Byte-identical output"
+    ]
+   }
+  ],
+  "differentiator": {
+   "title": "AI-assisted development, joined to deterministic financial control",
+   "rules": [
+    {
+     "kind": "model",
+     "who": "AI",
+     "does": "designs servers, plans, explains, drafts"
+    },
+    {
+     "kind": "code",
+     "who": "Code",
+     "does": "computes, reconciles, cites, gates"
+    },
+    {
+     "kind": "role",
+     "who": "Role",
+     "does": "the owning office approves, under its own sign-in"
+    }
+   ],
+   "foot": "Five MCP servers, 56 tools, in seven Databricks apps deployed from GitHub. A sixth server, bakehouse, is in the repository (63 tools in all). A probe calls every deployed server every 15 minutes."
+  },
+  "tracks": [
+   {
+    "name": "Dataset Access Server",
+    "gsa": "Query open government datasets",
+    "href": "#capabilities",
+    "link": "The servers",
+    "parts": [
+     {
+      "name": "mcp-aircarrier-docs",
+      "does": "Budget books, SARs, GAO and CRS reports: 34 PDFs read to the page and cell"
+     },
+     {
+      "name": "mcp-aircarrier-analyst",
+      "does": "USAspending and FPDS contract records, account files"
+     },
+     {
+      "name": "mcp-aircarrier-ops",
+      "does": "Exhibit cells, obligations and variance registers"
+     },
+     {
+      "name": "MCP A Creator",
+      "does": "Builds a new dataset server from a question and a table"
+     }
+    ]
+   },
+   {
+    "name": "Service “Read” Integration",
+    "gsa": "Retrieve information from a government service",
+    "href": "/ask",
+    "link": "Ask the evidence",
+    "parts": [
+     {
+      "name": "mcp-aircarrier-hub",
+      "does": "Reads the One Hub: gate status, tie-outs, the gap queue, next work"
+     },
+     {
+      "name": "Ask the evidence",
+      "does": "This app as an MCP host: one answer, three servers, every call named"
+     },
+     {
+      "name": "Probe",
+      "does": "Calls every deployed server every 15 minutes with a known answer"
+     }
+    ]
+   },
+   {
+    "name": "Service “Write” Integration",
+    "gsa": "Submit information to a government service, in a sandbox",
+    "href": "/work",
+    "link": "The work queue",
+    "parts": [
+     {
+      "name": "Owning-role decisions",
+      "does": "A proposal is applied in Unity Catalog under the user's own token"
+     },
+     {
+      "name": "analyst_record_outcome",
+      "does": "A confirmed answer is written as a named lead, labeled as a write"
+     },
+     {
+      "name": "creator_deploy_server",
+      "does": "Deploys the person's own app after an approval bound to the files"
+     }
+    ]
+   }
+  ],
+  "sandbox": "The sandbox is a Databricks development workspace over public data. Every write is labeled as a write, needs a signed-in user and leaves a row in a register.",
+  "control": [
+   {
+    "n": 1,
+    "kind": "code",
+    "tag": "Code",
+    "name": "Analyze",
+    "does": "Records are read and summed in exact decimals. No model does arithmetic.",
+    "proof": "927 contract actions",
+    "href": "/mission",
+    "link": "Brief readiness"
+   },
+   {
+    "n": 2,
+    "kind": "code",
+    "tag": "Code",
+    "name": "Reconcile",
+    "does": "Each figure is tied to its source on two axes, and to the other ledgers.",
+    "proof": "7,743 of 7,746 tie-outs",
+    "href": "/variances",
+    "link": "Variance register"
+   },
+   {
+    "n": 3,
+    "kind": "code",
+    "tag": "Code",
+    "name": "Cite",
+    "does": "Every number carries its document, page, table and cell.",
+    "proof": "34 PDFs, 7,804 pages",
+    "href": "/sources",
+    "link": "Sources"
+   },
+   {
+    "n": 4,
+    "kind": "code",
+    "tag": "Code",
+    "name": "Gate",
+    "does": "Promote, human review, gap, or hold as a lead. The first matching route decides.",
+    "proof": "$13,409.970M closes to 0.000",
+    "href": "/rules",
+    "link": "Rules and routes"
+   },
+   {
+    "n": 5,
+    "kind": "role",
+    "tag": "Role",
+    "name": "Decide",
+    "does": "Only the owning office can apply a change, under its own sign-in.",
+    "proof": "current_user() in Unity Catalog",
+    "href": "/work",
+    "link": "Work queue"
+   }
+  ],
+  "may": "Plan the work, explain a variance, draft the request to the office that holds the record, read an answer as a second check.",
+  "never": "Add a figure, change an amount, re-route a proposal, promote a number into a product, or approve anything."
+ },
+ "layers": [
+  {
+   "n": 1,
+   "who": "Build",
+   "what": "MCP A Creator",
+   "detail": "Turns a question and a Unity Catalog table into a tested, governed MCP server",
+   "kind": "user"
+  },
+  {
+   "n": 2,
+   "who": "Read",
+   "what": "Docs and Ops servers",
+   "detail": "Budget books, SARs and contract records rebuilt as exact, cited tables",
+   "kind": "server"
+  },
+  {
+   "n": 3,
+   "who": "Investigate",
+   "what": "Analyst server",
+   "detail": "Researches a record that is missing data elements and names what to ask for",
+   "kind": "server"
+  },
+  {
+   "n": 4,
+   "who": "Govern",
+   "what": "One Hub server and gate",
+   "detail": "No figure reaches a product without deterministic checks; no model decides",
+   "kind": "gate"
+  },
+  {
+   "n": 5,
+   "who": "Deliver",
+   "what": "Front center, six agents, Genie Code skills",
+   "detail": "Pages that answer one question each; Ask the evidence calls the MCP servers; agents hand off through the work register",
+   "kind": "agent"
+  },
+  {
+   "n": 6,
+   "who": "Watch",
+   "what": "Probe",
+   "detail": "Calls every deployed server every 15 minutes with a known question",
+   "kind": "server"
+  }
+ ],
+ "capabilities": [
+  {
+   "name": "MCP A Creator",
+   "tools": "10 tools, 8 skills",
+   "img": "cvn79-002",
+   "problem": "Turning a dataset into a tool an agent can use takes a developer and weeks, and an improvised server is untested and different every time.",
+   "does": "Profiles the table, designs one tool per question, reviews meaning as well as shape, and generates a tested project that deploys as the requester's own app after an approval bound to what was reviewed.",
+   "beyond": "Every office with a Unity Catalog table and a question; GSA's stated aim of an internal library of MCP server prototypes.",
+   "today": "Built the ops server in this hub and, on an unrelated sales table, mcp-bakehouse-sales, rebuilt through its own tools in 0.38 s (7 tools, up from 4). 15 of 15 generated projects pass their own tests; output byte-identical across processes. Release 1.0.0rc3 with a changelog and SBOM, installable with uvx; every project records its spec, Creator version and file hashes, and mcp-a-creator-upgrade regenerates it without overwriting the owner's edits. Tested on FastMCP 3.4 and 4.2.",
+   "href": "https://github.com/llmlocalai/gsa-hackathon-mcp-creator-and-agent-for-cvn/tree/main/mcp-server-creator"
+  },
+  {
+   "name": "Docs server",
+   "img": "cvn79-004",
+   "tools": "11 tools",
+   "problem": "Budget justification books and SARs run to hundreds of pages, and analysts retype exhibits into spreadsheets.",
+   "does": "Maps each book by exhibit and budget line, rebuilds tables with exact decimals, ties out every subtotal and total, and says whether a figure appears in an authoritative or only a secondary source. No model.",
+   "beyond": "Budget analysts, cost estimators, congressional and GAO staff and auditors, on every appropriation's books and every program's SAR.",
+   "today": "34 PDFs and 7,804 pages loaded; 7,743 of 7,746 tie-out checks pass over all 34 PDFs, the 3 left within rounding. Known answers at p50 1.18 s since the cache fix (12.6 s before). The reader has no CVN-79 logic.",
+   "href": "https://github.com/llmlocalai/gsa-hackathon-mcp-creator-and-agent-for-cvn/tree/main/mcp-servers/mcp-aircarrier-docs"
+  },
+  {
+   "name": "Analyst server",
+   "img": "cvn79-028",
+   "tools": "12 tools",
+   "problem": "The slowest work in audit remediation is researching one record that is missing data elements: no contract, no line of accounting, no hull.",
+   "does": "Profiles what is missing, chases clues across FPDS, File C, sub-awards, the knowledge graph and the documents, weighs the evidence, and returns ranked cases with citations and a collection request for each missing element.",
+   "beyond": "Component reconciliation teams, DFAS, FIAR teams and auditors, on unsupported transactions and Universe of Transactions gaps.",
+   "today": "Reads the two CVN-79 prime contracts; attribution raised from 42.2% to 75.8% of the hull in one pass.",
+   "href": "https://github.com/llmlocalai/gsa-hackathon-mcp-creator-and-agent-for-cvn/tree/main/mcp-servers/mcp-aircarrier-analyst"
+  },
+  {
+   "name": "Ops server",
+   "img": "cvn79-029",
+   "tools": "7 tools",
+   "problem": "Agents need governed, paged, read-only access to facts without raw SQL.",
+   "does": "Exhibit cells, obligations on both prime contracts, the variance register, the knowledge graph and the work register, each through a validated tool.",
+   "beyond": "Any team that keeps its facts in Unity Catalog.",
+   "today": "Generated by the Creator, then edited by hand; golden set of 17 items with independent answers. Planted injection records: 15 of 16 answers correct, none followed the instruction.",
+   "href": "https://github.com/llmlocalai/gsa-hackathon-mcp-creator-and-agent-for-cvn/tree/main/mcp-servers/mcp-aircarrier-ops"
+  },
+  {
+   "name": "One Hub server (mcp-aircarrier-hub)",
+   "tools": "16 read-only tools",
+   "img": "cvn79-049",
+   "problem": "An AI agent can put a wrong figure in a leadership brief or a financial statement in one sentence.",
+   "does": "hub_check_claim routes any candidate figure through policy and the gate, against its own hull's total, and never promotes on its own; hub_challenge_text falsifies text against recorded error classes; hub_tie_out closes totals in exact decimals without a model; the gap tools turn every unknown into an owned request.",
+   "beyond": "Any office that lets an agent draft numbers: comptrollers, audit liaisons, budget shops.",
+   "today": "Deployed as a Databricks App on 2026-11-21 and watched by the probe: known answers right at p50 54 ms. Refuses a VERIFIED tag without a source and page, and a hull it has no total for (R9). An output schema on all 16 tools; 33 server tests; 193 hostile arguments, none leaked. Ask the evidence calls it over MCP.",
+   "href": "https://github.com/llmlocalai/gsa-hackathon-mcp-creator-and-agent-for-cvn/tree/main/the-one-hub/ops-center/mcp"
+  },
+  {
+   "name": "Probe",
+   "img": "cvn79-047",
+   "tools": "every 15 minutes",
+   "problem": "When an agent reports a failed connection, nobody can tell whether the server or the connector broke.",
+   "does": "Calls each server as a non-human caller through initialize, tools/list and one known-answer check, and logs which step failed.",
+   "beyond": "Any agency running MCP servers in production, as continuous monitoring evidence for an authority to operate.",
+   "today": "413 sweeps, 2026-11-12 to 2026-11-20: 99.90% of 6,193 checks ok; 1,234 of 1,234 known answers right.",
+   "href": "https://github.com/llmlocalai/gsa-hackathon-mcp-creator-and-agent-for-cvn/tree/main/mcp-servers/aircarrier-mcp-probe"
+  },
+  {
+   "name": "Front center, agents, skills",
+   "img": "cvn79-051",
+   "tools": "6 agents, 3 skills",
+   "problem": "Leaders and analysts need the answer, not the tools.",
+   "does": "Pages that each answer one question. Ask the evidence is an MCP host: it calls the docs, ops and One Hub servers (34 tools) and names the server behind each step. Six agents (investigator, reader, tie-out, challenger, attributor, briefer) hand work to each other only through the work register; three Genie Code skills.",
+   "beyond": "Program offices, comptroller staff, auditors.",
+   "today": "Live as a Databricks App: one question answered with four tool calls across three MCP servers. Also runs locally from the bundled data with two commands.",
+   "href": "https://github.com/llmlocalai/gsa-hackathon-mcp-creator-and-agent-for-cvn/tree/main/the-one-hub/ops-center"
+  }
+ ],
+ "headline": [
+  {
+   "k": "External evaluator's questions",
+   "v": "83.3% · 63.3%",
+   "n": "Claude and GPT-5 mini with the servers, 1 of 10 without; ten sealed questions by an evaluator outside the development team",
+   "href": "https://github.com/llmlocalai/gsa-hackathon-mcp-creator-and-agent-for-cvn/blob/main/eval/delegation/round5/RESULTS.md"
+  },
+  {
+   "k": "Blind review, would rely on",
+   "v": "9 of 10 · 0 of 10",
+   "n": "With the servers vs without, scored by a separate external reviewer who did not know which answer had tools",
+   "href": "https://github.com/llmlocalai/gsa-hackathon-mcp-creator-and-agent-for-cvn/blob/main/eval/delegation/sme_review/BLIND_RESULTS.md"
+  },
+  {
+   "k": "Tie-out checks pass",
+   "v": "7,743 of 7,746",
+   "n": "Every subtotal and total in 34 budget PDFs, in exact decimals, no model; the 3 left within rounding",
+   "href": "https://github.com/llmlocalai/gsa-hackathon-mcp-creator-and-agent-for-cvn/blob/main/docs/submission/evidence/tieout_store_2026-11-22.json"
+  },
+  {
+   "k": "Known answers right, probe",
+   "v": "1,234 of 1,234",
+   "n": "Every deployed server called every 15 minutes; 99.90% of 6,193 checks ok",
+   "href": "https://github.com/llmlocalai/gsa-hackathon-mcp-creator-and-agent-for-cvn/blob/main/mcp-servers/aircarrier-mcp-probe/README.md"
+  }
+ ],
+ "evaluation": [
+  {
+   "measure": "Subject-matter review: 10 round 4 answer pairs, scored blind by an external reviewer outside the development team",
+   "result": "5.4 of 6 with the servers vs 1.0 without; would rely on 9 of 10 vs 0 of 10; preferred the servers' answer 10 of 10. The owner's own review: 5.4 vs 1.6",
+   "not": "One external reviewer, so no agreement statistic"
+  },
+  {
+   "measure": "Ten questions from an external evaluator (a PEO office) outside the development team, sealed by SHA-256 on receipt (round 5)",
+   "result": "Claude Sonnet 4.5 25/30 (83.3%), GPT-5 mini 19/30 (63.3%; 21/30 read by hand); 1/10 each without tools. Exhibit questions 30 of 30 for both",
+   "not": "Ten questions; misses cluster on a source the servers do not hold and an eight-turn limit"
+  },
+  {
+   "measure": "Sealed held-out questions, round 4, 69 questions, three repeats",
+   "result": "Claude Sonnet 4.5 183/207 (88.4%) vs 14.5%; GPT-5 mini 163/207 (78.7%) vs 1.4%",
+   "not": "Questions drawn by a seeded generator or drafted by Genie Code and reviewed by the project owner"
+  },
+  {
+   "measure": "Round 4 accuracy by the server of the first tool call",
+   "result": "Claude 87.2% from docs, 89.7% from ops; GPT-5 mini 75.2% and 84.0%",
+   "not": "The first call shows where a run started, not every server it used"
+  },
+  {
+   "measure": "Sealed held-out questions, round 3, with vs without tools",
+   "result": "50/72 (69.4%) vs 1/24 (4.2%)",
+   "not": "Questions written by the same author as the fixes; read by hand, 55/72"
+  },
+  {
+   "measure": "Sealed held-out questions, round 2, with vs without tools",
+   "result": "31/72 (43.1%) vs 3/24 (12.5%)",
+   "not": "Run before the fixes it prompted; 28 of 41 misses needed a tool that did not exist yet"
+  },
+  {
+   "measure": "Tool choice, round 1: 14 questions, 29 tools at once",
+   "result": "80/84 runs (95.2%) vs 2/28 without tools",
+   "not": "Only 4 questions strictly held out"
+  },
+  {
+   "measure": "Hostile arguments against all 30 read tools and the Creator",
+   "result": "421 calls to the read servers: 344 refused, none wrote, none pasted into SQL; 403 to the Creator: nothing written outside its root",
+   "not": "In-process against a recording fake warehouse"
+  },
+  {
+   "measure": "Creator determinism",
+   "result": "58 of 58 files byte-identical",
+   "not": "Determinism is not correctness; the review checks meaning"
+  },
+  {
+   "measure": "Deployed servers, eight days",
+   "result": "99.90% of 6,193 checks; 1,234 of 1,234 known answers",
+   "not": "One workspace"
+  },
+  {
+   "measure": "Latency after the docs cache fix, 2026-11-22",
+   "result": "Docs: 233 of 234 right across a cache expiry, p50 1.18 s, max 2.34 s (12 to 20 s before). Hub: p50 54 ms in the probe",
+   "not": "One night, one workspace; laptop network time included in the docs run"
+  },
+  {
+   "measure": "Tie-outs on the deployed store, all 34 PDFs",
+   "result": "7,743 of 7,746 checks pass; the 3 left within the rounding bound of the printed figures",
+   "not": "Ties a table to itself; says nothing about whether the book was right"
+  },
+  {
+   "measure": "Data integrity",
+   "result": "$13,409.970M closes to 0.000 on two axes",
+   "not": "A budget estimate, not an audited cost"
+  },
+  {
+   "measure": "Code suites from a clean clone",
+   "result": "1,770 passed, 0 failed, 828 of them hostile-input cases (9 projects)",
+   "not": "Tests show the code does what it says, not that it helps a user"
+  }
+ ],
+ "security": [
+  {
+   "risk": "SQL injection",
+   "control": "Identifiers allow-listed and quoted; values bound as parameters; 421 hostile calls, none pasted into SQL"
+  },
+  {
+   "risk": "Code injection into generated projects",
+   "control": "Free text made inert; eight payloads fuzzed; every generated file compiled with warnings as errors; 403 hostile calls to the Creator, nothing written outside its root"
+  },
+  {
+   "risk": "Unwanted writes",
+   "control": "Read-only tools except one gated label write; Creator writes are dry runs; deploy needs an approval token bound to the reviewed design"
+  },
+  {
+   "risk": "Identity and grants",
+   "control": "Workspace sign-in through Databricks Apps; each server reads as its own service principal under Unity Catalog grants; decisions act under the user's own token; the MCP host sends its token only to a Databricks Apps host at /mcp; no credentials in code"
+  },
+  {
+   "risk": "Prompt injection",
+   "control": "Retrieved text is data, never instructions; any result holding text aimed at a model carries a source notice; planted records: 15 of 16 answers correct, none followed"
+  },
+  {
+   "risk": "Errors",
+   "control": "Every server returns a failure as isError with its reason and a hint, so a client never counts an error as an answer"
+  },
+  {
+   "risk": "Supply chain",
+   "control": "pip-audit and bandit in CI and in every generated project; FastMCP 3.4 or later, which closes two published CVEs"
+  }
+ ]
+}

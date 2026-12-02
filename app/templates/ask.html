@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="phead">
+ <div class="eyebrow">Dive deeper · Ask the evidence</div>
+ <h1>Ask the evidence</h1>
+ <p class="for"><span><b>For</b> anyone with a question about CVN-79 cost, contracts, exhibits or gaps</span>
+  <span><b>Decision</b> where to look next; an answer is a lead with its citations, not a reported figure</span></p>
+ <p class="lede">Ask in plain language. The agent answers only from the same records and documents
+  the pages use, shows which tools it called, and cites what each figure rests on.</p>
+ <div class="ask-host">
+  <img src="/static/img/live-ask-via-mcp-thumb.jpg" data-full="/static/img/live-ask-via-mcp.jpg" data-lightbox
+   alt="A live answer: four tool calls across mcp-aircarrier-docs, mcp-aircarrier-hub and mcp-aircarrier-ops, each line naming its server" loading="lazy">
+  <div>
+   <b>An MCP host, not a chatbot.</b> Deployed, this agent lists the tools of three MCP servers,
+   <span class="mono">mcp-aircarrier-docs</span>, <span class="mono">mcp-aircarrier-ops</span> and
+   <span class="mono">mcp-aircarrier-hub</span> (34 tools), and sends each call to the server that owns it.
+   Every step names the server that answered, so a reader can see which source and which check a figure came from.
+   In the run shown, one question took four calls: the docs server found the line and rebuilt the
+   exhibit, the hub server's gate routed the figure, and the docs server tied the table out.
+   {% if transport %}<span class="muted">This copy: {{ transport }}.</span>{% endif %}
+  </div>
+ </div>
+ <div class="note warn" style="margin-top:.6rem"><b>Answers are leads, not reported figures.</b>
+  Each one is a starting point to verify against the cited record, under the same trust model as
+  everything else here (D16). The agent cannot change any data.</div>
+ <p class="muted" style="font-size:.76rem;margin-top:.5rem">Model: {{ models|join(" then ") }}.
+  Data: {% if live.live %}live Unity Catalog plus extracts{% else %}shipped extracts and documents
+  ({{ live.reason }}){% endif %}.</p>
+</div>
+
+<section class="card">
+ <div class="chips" id="ask-starters" aria-label="Example questions">
+  <button type="button" class="chip" data-ask>Why are there three different cost caps, and which applies to what?</button>
+  <button type="button" class="chip" data-ask>What was obligated on the DD&amp;C contract in FY2022, and what was the largest action?</button>
+  <button type="button" class="chip" data-ask>Which File C periods fail to tie to the transactions, and by how much?</button>
+  <button type="button" class="chip" data-ask>What does gap G22 block, and who could close it?</button>
+  <button type="button" class="chip" data-ask>Does the CVN-79 Total Ship Estimate in PB2027 tie out, and can it be promoted?</button>
+ </div>
+ <div class="chat" id="ask-log" aria-live="polite"></div>
+ <form class="askform" id="ask-form">
+  <textarea id="ask-q" rows="2" placeholder="Ask about CVN-79 cost, contracts, exhibits or open gaps"
+            aria-label="Question" required></textarea>
+  <button class="btn" type="submit" id="ask-go">Ask</button>
+ </form>
+</section>
+<script>
+ /* /ask?q=... fills the question box (from the Brief's sample questions); the person presses Ask. */
+ (function(){try{var q=new URLSearchParams(location.search).get("q"),t=document.getElementById("ask-q");
+ if(q&&t){t.value=q;t.focus();}}catch(e){}})();
+</script>
+{% endblock %}

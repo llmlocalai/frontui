@@ -1,0 +1,32 @@
+# Air Carrier front center. Advana FM start configuration (step 1 of 3).
+#
+# This file starts the full front UI with no backend at all. Every page reads
+# the JSON shipped in data/. It names no warehouse, no model endpoint, no
+# volume, no catalog and no resource key, so a deployment that carries only
+# this folder starts, and no missing grant can stop it.
+#
+# What works at step 1: every page, every chart, the detail table (from the
+# shipped extracts), document search (the shipped BM25 index), Ask the
+# evidence (search answers, no model), the four specialist runs (figures
+# computed in code, no model stage), the run log (kept in memory).
+# What waits for step 2 or 3: live table reads, saved runs, work queue
+# decisions, stored captures, model answers. Each page says so itself.
+#
+# Steps 2 and 3 are in ../config/. Replace this file with one of them only
+# after backend/00_backend_probe.py has shown which backend path works in
+# this workspace. The source workspace's own file is config/app.source-dev.yaml.
+#
+# Do not add `valueFrom:` lines here unless the deployment declares a resource
+# with exactly that key. A valueFrom that points at a resource the pipeline
+# did not declare is the most likely reason a pipeline deployment fails or
+# starts without its warehouse.
+command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+env:
+  - name: AIRCARRIER_DATA_BACKEND
+    value: files
+  - name: AIRCARRIER_SI_PERSIST
+    value: memory
+  - name: AIRCARRIER_SI_MODELS
+    value: "off"
+  - name: AIRCARRIER_ASK_VIA_MCP
+    value: "0"

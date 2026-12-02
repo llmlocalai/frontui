@@ -1,0 +1,30 @@
+{
+ "archive": "front_ui.tar.gz",
+ "archive_bytes": 6830120,
+ "archive_sha256": "e827a335ca1a0f1dff348e1389211f80939a43d62d3dcc2d4a20a8dc7b48841e",
+ "file_count": 141,
+ "tree_sha256": "02c032055480bf32d855850154e198b7c11ec535e485214b66e1a4039c6311c6",
+ "source_commit": "e36547fed34c5852eeafdbda37c65904795f6213",
+ "parts": [
+  {
+   "name": "front_ui.part01.b64.txt",
+   "chars": 2400000,
+   "sha256": "bdc924cb153a5e25616ed4000c94fd616fd669ba7ba1aa93474f8ceadab3d2f9"
+  },
+  {
+   "name": "front_ui.part02.b64.txt",
+   "chars": 2400000,
+   "sha256": "93cbc235dcb581ca868249cb3ff8018d88d7a064ae7bc0fbb9f9d3d3d9885a08"
+  },
+  {
+   "name": "front_ui.part03.b64.txt",
+   "chars": 2400000,
+   "sha256": "c81f03c55acb4f9e454f45aecaa3eb865db80b7d87806aa76fcb8b9c085101de"
+  },
+  {
+   "name": "front_ui.part04.b64.txt",
+   "chars": 1906828,
+   "sha256": "e4be1921d28f0f34e02ddaa849e83a6a9d16fad2300e83f61880d27bd1703bbe"
+  }
+ ]
+}

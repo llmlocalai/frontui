@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block body %}
+
+<section class="hero imp-hero">
+ <img src="/static/img/cvn79-008.jpg" alt="{{ img_alt('cvn79-008') }}">
+ <div class="scrim"></div>
+ <div class="inner">
+  <div class="eyebrow" style="color:rgba(255,255,255,.8)">The stack</div>
+  <h1>One solution, four layers, seven capabilities</h1>
+  <p>A creator that builds MCP servers, servers that read and investigate the public record, agents that
+   propose, and a financial-control layer that no model can override. AI helps build and explain. Code
+   proves every number. The owning role decides. CVN-79 is the first ship they were assembled for.
+   None of them is specific to it.</p>
+ </div>
+ <span class="credit">CVN-79 in dry dock, Newport News Shipbuilding</span>
+</section>
+
+<p class="for brief-for"><span><b>For</b> engineers, reviewers, and any office with a table and a question</span>
+ <span><b>Decision</b> which capability to reuse, and what its tests do and do not show</span></p>
+
+<section class="imp-band" id="solution">
+ <div class="eyebrow">The solution</div>
+ <h2>One solution, four layers</h2>
+ <p class="lede">{{ st.solution.lede }}</p>
+ <div class="sol">
+  <div class="sol-stack">
+   {% for l in st.solution.layers %}
+   <a class="sol-layer k-{{ l.key }}" href="{{ l.href }}">
+    <span class="n">{{ l.n }}</span>
+    <span class="t"><b>{{ l.name }}</b><span>{{ l.what }}</span></span>
+    <span class="chips">{% for p in l.parts %}<i>{{ p }}</i>{% endfor %}</span>
+   </a>
+   {% endfor %}
+  </div>
+  <aside class="sol-diff">
+   <div class="k">What sets it apart</div>
+   <h3>{{ st.solution.differentiator.title }}</h3>
+   {% for r in st.solution.differentiator.rules %}
+   <p><span class="kpill p-{{ r.kind }}">{{ r.who }}</span><span>{{ r.does }}</span></p>
+   {% endfor %}
+   <p class="foot">{{ st.solution.differentiator.foot }}</p>
+  </aside>
+ </div>
+</section>
+
+<section class="imp-band" id="tracks">
+ <div class="eyebrow">Three GSA application tracks</div>
+ <h2>Each track is served by a different layer</h2>
+ <div class="grid g3" style="margin-top:.7rem">
+  {% for t in st.solution.tracks %}
+  <article class="card track">
+   <h3>{{ t.name }}</h3>
+   <p class="cap">{{ t.gsa }}</p>
+   <dl>{% for c in t.parts %}<div><dt><code>{{ c.name }}</code></dt><dd>{{ c.does }}</dd></div>{% endfor %}</dl>
+   <p class="see"><a href="{{ t.href }}">{{ t.link }}</a></p>
+  </article>
+  {% endfor %}
+ </div>
+ <p class="cap" style="margin-top:.6rem">{{ st.solution.sandbox }}</p>
+</section>
+
+<section class="imp-band" id="control">
+ <div class="eyebrow">The financial-control layer</div>
+ <h2>How a figure earns its place in a brief</h2>
+ <div class="ctl-flow">
+  {% for c in st.solution.control %}
+  <div class="ctl k-{{ c.kind }}">
+   <span><span class="kpill p-{{ c.kind }}">{{ c.tag }}</span></span>
+   <h3>{{ c.n }} {{ c.name }}</h3>
+   <p>{{ c.does }}</p>
+   <span class="proof">{{ c.proof }}</span>
+   <a href="{{ c.href }}">{{ c.link }}</a>
+  </div>
+  {% endfor %}
+ </div>
+ <div class="grid g2 ctl-rules">
+  <div class="card may"><h4>What a model may do</h4><p>{{ st.solution.may }}</p></div>
+  <div class="card never"><h4>What a model can never do</h4><p>{{ st.solution.never }}</p></div>
+ </div>
+</section>
+
+<section class="imp-band" id="layers">
+ <div class="eyebrow">How the parts fit</div>
+ <h2>Build, read, investigate, govern, deliver, watch</h2>
+ <div class="imp-flow">
+  {% for s in st.layers %}
+  <div class="node {{ s.kind }}"><div class="who">{{ s.n }} · {{ s.who }}</div><div class="what">{{ s.what }}</div><div class="detail">{{ s.detail }}</div></div>
+  {% endfor %}
+ </div>
+ <div class="imp-legend">
+  <span><i style="background:var(--accent)"></i>Where a person starts</span>
+  <span><i style="background:var(--c2)"></i>MCP server</span>
+  <span><i style="background:var(--warn)"></i>The gate, no model</span>
+  <span><i style="background:var(--c3)"></i>Agents and pages</span>
+ </div>
+</section>
+
+<section class="imp-band" id="capabilities">
+ <div class="eyebrow">The seven capabilities</div>
+ <h2>What each solves, for whom, and where it stands today</h2>
+ <div class="stack-grid">
+  {% for c in st.capabilities %}
+  <article class="card stack-cap{% if c.img %} with-img{% endif %}">
+   {% if c.img %}<img src="/static/img/{{ c.img }}-thumb.jpg" data-full="/static/img/{{ c.img }}.jpg" data-lightbox alt="{{ img_alt(c.img) }}" loading="lazy">{% endif %}
+   <div class="stack-body">
+    <div style="display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap"><h3 style="margin:0">{{ c.name }}</h3><span class="b b-info">{{ c.tools }}</span></div>
+    <p class="cap" style="margin:.35rem 0 .5rem"><b>Problem.</b> {{ c.problem }}</p>
+    <p style="font-size:.86rem;margin:0 0 .5rem">{{ c.does }}</p>
+    <dl class="kv" style="font-size:.8rem">
+     <dt>Beyond CVN-79</dt><dd style="font-weight:400">{{ c.beyond }}</dd>
+     <dt>Today</dt><dd>{{ c.today }}</dd>
+    </dl>
+    <p style="margin:.5rem 0 0;font-size:.8rem"><a href="{{ c.href }}" rel="noopener" target="_blank">Source and README</a></p>
+   </div>
+  </article>
+  {% endfor %}
+ </div>
+</section>
+
+<section class="imp-band" id="evaluation">
+ <div class="eyebrow">Evidence</div>
+ <h2>How it was tested, and what each result does not show</h2>
+ <div class="grid g4" style="margin-bottom:1rem">
+  {% for r in st.headline %}
+  <a class="kpi" href="{{ r.href }}" rel="noopener" target="_blank" style="text-decoration:none;color:inherit">
+   <div class="k">{{ r.k }}</div><div class="v" style="font-size:1.4rem">{{ r.v }}</div><div class="n">{{ r.n }}</div>
+  </a>
+  {% endfor %}
+ </div>
+ <div class="card" style="margin:0"><div class="tscroll" style="max-height:none"><table>
+  <thead><tr><th>Measure</th><th>Result</th><th>What it does not show</th></tr></thead>
+  <tbody>{% for e in st.evaluation %}<tr><td>{{ e.measure }}</td><td><b>{{ e.result }}</b></td><td class="muted">{{ e.not }}</td></tr>{% endfor %}</tbody>
+ </table></div></div>
+</section>
+
+<section class="imp-band" id="security">
+ <div class="eyebrow">Controls</div>
+ <h2>Security, by risk</h2>
+ <div class="imp-split">
+  <figure>
+   <img src="/static/img/cvn79-052.jpg" alt="CVN-79 alongside at Newport News with tugs">
+   <figcaption>Read-only by default. Every write is gated, every figure is checked, every decision is a person's.</figcaption>
+  </figure>
+  <div class="card" style="margin:0"><table class="ledger"><tbody>
+   {% for s in st.security %}<tr><td><b>{{ s.risk }}</b></td><td style="font-size:.86rem">{{ s.control }}</td></tr>{% endfor %}
+  </tbody></table></div>
+ </div>
+</section>
+
+<p class="cap" style="margin-top:1.2rem">Figures as reported in the repository README and evaluation documents, as of {{ st.as_of }}.
+ Full evaluation: <a href="https://github.com/llmlocalai/gsa-hackathon-mcp-creator-and-agent-for-cvn/blob/main/docs/submission/EVALUATION.md" rel="noopener" target="_blank">EVALUATION.md</a>.</p>
+{% endblock %}

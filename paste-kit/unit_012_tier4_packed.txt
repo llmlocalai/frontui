@@ -1,0 +1,19 @@
+# Air Carrier front UI paste kit. Unit 012 of 027. Tier 4: search index. 1 file(s), packed.
+# Paste this whole text into one notebook cell and run it. Unit 000 must have run first.
+KIT_DIR = ""   # leave blank: the kit folder is "_kit" beside this notebook
+import os
+if not KIT_DIR:
+    try:
+        _p = dbutils.notebook.entry_point.getDbutils().notebook().getContext().notebookPath().get()
+        KIT_DIR = os.path.join(os.path.dirname(_p if _p.startswith("/Workspace") else "/Workspace" + _p), "_kit")
+    except Exception:
+        KIT_DIR = os.path.join(os.getcwd(), "_kit")
+exec(open(os.path.join(KIT_DIR, "kit_runtime.py"), encoding="utf-8").read())
+pack("012", "d2d9fca66871a764dcffb7316ae8a10857288deaa9eb89580b48bd26433e24b7", """
+H4sIAAAAAAAC/+3PQU/CMBgG4J35FcvOwNZSBnLjYJSYSEImHohZuq2OCutI2xGJ4b/b7uDBszEmvs+l/d62X1t+OsUVtzw+FLHp
+mobry/jNtCr4QYmTMtaPzvcxYTT9mvc5oYyyIEyCX9AZy7W7PvifPgZhVHTyaHNuo0UY0YSmI0JGNMkSsqDpgk2jodtj2k6Xwu+I
+t+2xa4SJOyO0id8lbwup6tzsuapJXspzzKUuudZS6JxrK195aU3fpdx36mBcFzq7SX1ghW76mqXziQ/4uc5texDKp2RKxtSnxSWv
+Na/8/e7BYfS83jysHu9cyWbzoU+WT9n9erPKltlqe+sbTsh8EF79YdXaXDSFqCpR+RXiw0Ya417t6t1L/7+SK9Wv714G1wAAAAAA
+AAAAAAAAAAAAAAAAAODP+wRMWlGcACgAAA==
+""")
+done("012")

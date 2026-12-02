@@ -1,0 +1,356 @@
+{
+  "built_at": "2026-11-20T23:14:30+00:00",
+  "source": {
+    "register": "users.xiaobing_shang1_civ.aircarrier_app_rule_register",
+    "gate_routes": "seed/gate.yaml"
+  },
+  "gate_routes": [
+    {
+      "code": "R-1",
+      "description": "any outstanding policy violation",
+      "decision": "human_review"
+    },
+    {
+      "code": "R9",
+      "description": "the hull has no subject total",
+      "decision": "gap"
+    },
+    {
+      "code": "R8",
+      "description": "claim exceeds 100 percent of its own subject",
+      "decision": "human_review"
+    },
+    {
+      "code": "R0",
+      "description": "tag == UNKNOWN",
+      "decision": "gap"
+    },
+    {
+      "code": "R1",
+      "description": "any of PREMISE, METHOD, KEY",
+      "decision": "human_review"
+    },
+    {
+      "code": "R2",
+      "description": "INTERPRETATION and material",
+      "decision": "human_review"
+    },
+    {
+      "code": "R3",
+      "description": "INTERPRETATION and below floor",
+      "decision": "hold_candidate"
+    },
+    {
+      "code": "R4",
+      "description": "material and tag below VERIFIED",
+      "decision": "human_review"
+    },
+    {
+      "code": "R5",
+      "description": "material and VERIFIED and unflagged",
+      "decision": "promote_if_tied_out"
+    },
+    {
+      "code": "R6",
+      "description": "below floor and VERIFIED and unflagged",
+      "decision": "promote"
+    },
+    {
+      "code": "R7",
+      "description": "below floor and below VERIFIED",
+      "decision": "hold_candidate"
+    }
+  ],
+  "register_snapshot": {
+    "built_at": "2026-11-20T23:14:30+00:00",
+    "areas": [
+      {
+        "area": "Cost capture",
+        "key": "cost_capture",
+        "prefix": "CC",
+        "owner_office": "PEO Carriers",
+        "owner_role": "PMS379",
+        "rules": [
+          {
+            "code": "CC-01",
+            "description": "Contractor incurred cost to ledger recorded cost delta above $5M or 2% at WBS level 3 becomes a reconciliation item.",
+            "params": "threshold_dollars: 5000000, threshold_pct: 0.02, wbs_level: 3",
+            "status": "blocked_no_source",
+            "blocked_reason": "Requires IPMDAR, CCDR, and GL/ledger recorded cost feeds.",
+            "required_action": "Reconciliation review",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          },
+          {
+            "code": "CC-02",
+            "description": "A reconciliation item unresolved for 45 days escalates to the next authority level.",
+            "params": "source_rule: CC-01, status_filter: open, escalation_days: 45",
+            "status": "active",
+            "blocked_reason": null,
+            "required_action": "Escalation to next authority",
+            "version": 6,
+            "version_count": 6,
+            "current_version": 6
+          },
+          {
+            "code": "CC-03",
+            "description": "A CDRL submission more than 10 days past its contract due date raises a tasker.",
+            "params": "overdue_days: 10",
+            "status": "blocked_no_source",
+            "blocked_reason": "Requires CDRL due-date tracking feed.",
+            "required_action": "Tasker to contractor",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          },
+          {
+            "code": "CC-04",
+            "description": "Cost charged to a CLIN with no unexpired funding authority is a compliance exception, excluded from valuation until cleared.",
+            "params": "",
+            "status": "blocked_no_source",
+            "blocked_reason": "Requires CLIN funding authority feed.",
+            "required_action": "Compliance review and valuation exclusion",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          }
+        ]
+      },
+      {
+        "area": "EVM",
+        "key": "evm",
+        "prefix": "EV",
+        "owner_office": "PEO Carriers",
+        "owner_role": "PMS379",
+        "rules": [
+          {
+            "code": "EV-01",
+            "description": "CPI below 0.95 at control account requires a variance explanation.",
+            "params": "cpi_floor: 0.95",
+            "status": "blocked_no_source",
+            "blocked_reason": "Requires EVM performance data feed.",
+            "required_action": "Variance explanation",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          },
+          {
+            "code": "EV-02",
+            "description": "TCPI exceeding CPI by more than 0.10 triggers an EAC credibility review.",
+            "params": "tcpi_cpi_gap: 0.10",
+            "status": "blocked_no_source",
+            "blocked_reason": "Requires EVM performance data feed.",
+            "required_action": "EAC credibility review",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          },
+          {
+            "code": "EV-03",
+            "description": "Management reserve burn above 15% in a quarter triggers a baseline review.",
+            "params": "mr_burn_pct: 0.15",
+            "status": "blocked_no_source",
+            "blocked_reason": "Requires management reserve data feed.",
+            "required_action": "Baseline review",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          },
+          {
+            "code": "EV-04",
+            "description": "A retroactive BCWS change above $2M is a baseline integrity flag.",
+            "params": "bcws_change_threshold: 2000000",
+            "status": "blocked_no_source",
+            "blocked_reason": "Requires EVM BCWS baseline data feed.",
+            "required_action": "Baseline integrity flag",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          }
+        ]
+      },
+      {
+        "area": "Cost cap",
+        "key": "cost_cap",
+        "prefix": "CAP",
+        "owner_office": "OUSD(C)",
+        "owner_role": "OUSD_C_FMO",
+        "rules": [
+          {
+            "code": "CAP-01",
+            "description": "Projected end cost within 3% of the current adjusted limitation escalates to leadership.",
+            "params": "headroom_pct: 0.03",
+            "status": "blocked_param_unset",
+            "blocked_reason": "CAP-05 (statutory limitation baseline) is not yet set.",
+            "required_action": "Leadership escalation",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          },
+          {
+            "code": "CAP-02",
+            "description": "A projected breach drafts the notification package and routes it to the authorized role.",
+            "params": "",
+            "status": "blocked_param_unset",
+            "blocked_reason": "CAP-05 (statutory limitation baseline) is not yet set.",
+            "required_action": "Draft congressional notification",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          },
+          {
+            "code": "CAP-03",
+            "description": "A claimed exclusion with no documented authority reference is an exclusion validity exception.",
+            "params": "",
+            "status": "blocked_no_source",
+            "blocked_reason": "Requires GL/CIP and exclusion authority documentation feeds.",
+            "required_action": "Exclusion validity review",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          },
+          {
+            "code": "CAP-04",
+            "description": "Scope moved from SCN end cost into a post-delivery account above $25M in a quarter is a cost migration flag.",
+            "params": "migration_threshold: 25000000",
+            "status": "blocked_no_source",
+            "blocked_reason": "Requires SCN end cost and OPN/O&M,N post-delivery account feeds.",
+            "required_action": "Cost migration report",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          },
+          {
+            "code": "CAP-05",
+            "description": "The statutory limitation baseline per 10 USC 8692 for CVN-79, held as a parameter.",
+            "params": "baseline_amount: unset, adjustments: unset, exclusions: unset",
+            "status": "active",
+            "blocked_reason": "Parameter is intentionally unset (B28). CAP rules that read it emit a baseline not provided gap until it is set.",
+            "required_action": "Set baseline when authoritative figure is confirmed",
+            "version": 1,
+            "version_count": 1,
+            "current_version": 1
+          }
+        ]
+      },
+      {
+        "area": "Valuation",
+        "key": "valuation",
+        "prefix": "AV",
+        "owner_office": "Navy FM&C",
+        "owner_role": "NAVY_FMO",
+        "rules": [
+          {
+            "code": "AV-01",
+            "description": "A cost element on the non-capitalizable list posted to the CVN-79 CIP account is a classification exception.",
+            "params": "",
+            "status": "blocked_no_source",
+            "blocked_reason": "Requires CIP transaction ledger feed.",
+            "required_action": "Classification review",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          },
+          {
+            "code": "AV-02",
+            "description": "A CIP transaction with no linked source document is a KSD gap.",
+            "params": "",
+            "status": "blocked_no_source",
+            "blocked_reason": "Requires CIP transaction ledger and source document linkage.",
+            "required_action": "KSD gap remediation",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          },
+          {
+            "code": "AV-03",
+            "description": "CIP balance movement above $50M in a month with no reconciling contractor report is unsupported accumulation.",
+            "params": "movement_threshold: 50000000",
+            "status": "blocked_no_source",
+            "blocked_reason": "Requires CIP balance and contractor report feeds.",
+            "required_action": "Accumulation review",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          },
+          {
+            "code": "AV-04",
+            "description": "An acceptance event recorded with no placed-in-service determination documented within 30 days is a valuation event gap.",
+            "params": "pis_window_days: 30",
+            "status": "blocked_no_source",
+            "blocked_reason": "Requires acceptance event and placed-in-service determination feeds.",
+            "required_action": "Valuation event gap remediation",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          },
+          {
+            "code": "AV-05",
+            "description": "A GFE or GFM transfer in with no receiving document is an existence exception.",
+            "params": "",
+            "status": "blocked_no_source",
+            "blocked_reason": "Requires GFE/GFM transfer and DD 1149 receiving document feeds.",
+            "required_action": "Existence verification",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          },
+          {
+            "code": "AV-06",
+            "description": "The acceptance event that triggers CIP transfer and depreciation start for CVN-79, held as a parameter.",
+            "params": "triggering_event: preliminary_acceptance",
+            "status": "active",
+            "blocked_reason": null,
+            "required_action": "Confirm or change when determination is made",
+            "version": 1,
+            "version_count": 1,
+            "current_version": 1
+          }
+        ]
+      },
+      {
+        "area": "Cost model",
+        "key": "cost_model",
+        "prefix": "CM",
+        "owner_office": "PEO Carriers",
+        "owner_role": "PMS379",
+        "rules": [
+          {
+            "code": "CM-01",
+            "description": "EAC growth above 2% quarter over quarter requires a forecast review with driver attribution.",
+            "params": "eac_path: $.eac, growth_pct: 0.02",
+            "status": "active",
+            "blocked_reason": null,
+            "required_action": "Forecast review with driver attribution",
+            "version": 3,
+            "version_count": 3,
+            "current_version": 3
+          },
+          {
+            "code": "CM-02",
+            "description": "A model run using any input older than 60 days carries a stale input warning on its output.",
+            "params": "staleness_days: 60",
+            "status": "active",
+            "blocked_reason": null,
+            "required_action": "Stale input warning on output",
+            "version": 2,
+            "version_count": 2,
+            "current_version": 2
+          },
+          {
+            "code": "CM-03",
+            "description": "A scenario result that breaches the limitation links automatically to CAP-01.",
+            "params": "",
+            "status": "blocked_param_unset",
+            "blocked_reason": "CAP-05 (statutory limitation baseline) is not yet set.",
+            "required_action": "Link to CAP-01 escalation",
+            "version": 1,
+            "version_count": 1,
+            "current_version": null
+          }
+        ]
+      }
+    ]
+  }
+}

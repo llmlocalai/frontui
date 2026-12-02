@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% import "_ui.html" as ui %}
+{% block body %}
+{% set total = program.total_ship_estimate_usd_m %}
+{% set clb = program.cost_limitation_baseline_usd_m %}
+
+<section class="hero">
+ <img src="/static/img/hero-atlantic.jpg" alt="{{ img_alt('hero-atlantic') }}">
+ <div class="scrim"></div>
+ <div class="inner">
+  <h1>What can we say about CVN-79's cost today?</h1>
+  <p>Start here if you brief, budget, estimate or audit the ship. Pick your question, check what the
+     evidence supports today, then act on what is still open. Every line links to the record behind it.</p>
+ </div>
+ <span class="credit">PCU John F. Kennedy, Atlantic Ocean, October 2026</span>
+</section>
+
+<p class="for brief-for"><span><b>For</b> senior leaders, the PEO, the comptroller, anyone briefing the ship</span>
+ <span><b>Decision</b> what goes in the brief, what is held, and who acts next</span></p>
+
+<nav class="guide" aria-label="How to use this page">
+ <a href="#doors-h"><span class="n">1</span><span><b>Pick your question</b><br>Six user groups, each with the two pages that answer it first.</span></a>
+ <a href="#say-h"><span class="n">2</span><span><b>Check what you can say</b><br>What the evidence supports today, and what to hold back.</span></a>
+ <a href="#dec-h"><span class="n">3</span><span><b>Act on what is open</b><br>The questions still blocking the number, and who can close them.</span></a>
+ <a href="#tools-h"><span class="n">4</span><span><b>Use the tools</b><br>Ask in plain words, run an agent check, export the records.</span></a>
+</nav>
+
+<section class="card" aria-labelledby="doors-h">
+ <h2 id="doors-h" class="step-h"><span class="n">1</span>Start from your question</h2>
+ <p class="cap">Pick the group closest to your role. Each card names the question that group brings and
+  opens the two pages that answer it first.</p>
+ <div class="doors">
+  {% for d in doors %}
+  <article class="door">
+   <img src="/static/img/{{ d.img }}-thumb.jpg" data-full="/static/img/{{ d.img }}.jpg" data-lightbox
+       
+        alt="{{ img_alt(d.img) }}">
+   <div class="body">
+    <h3>{{ d.who }}</h3>
+    <p class="q">"{{ d.q }}"</p>
+    <div class="links">{% for href, label in d.links %}<a href="{{ href }}">{{ label }}</a>{% endfor %}</div>
+   </div>
+  </article>
+  {% endfor %}
+ </div>
+</section>
+
+<section class="card" style="margin-top:1rem" aria-labelledby="say-h">
+ <h2 id="say-h" class="step-h"><span class="n">2</span>Check what you can say today</h2>
+ <p class="cap">Four numbers carry most briefs. The left column lists what the evidence supports, with its
+  source. The right column lists what is printed somewhere but not yet safe to say, and why.</p>
+<div class="grid g4" style="margin:.6rem 0 0">
+ <div class="stat acc"><div class="k">Total Ship Estimate</div>
+  <div class="v">${{ "{:,.0f}".format(total) }}M</div>
+  <div class="n">FY2027 President's Budget, Exhibit {{ ui.code("P-5c") }}</div></div>
+ <div class="stat up"><div class="k">Above the statutory cap</div>
+  <div class="v">+{{ program.above_cap_pct }}%</div>
+  <div class="n">${{ "{:,.0f}".format(program.above_cap_usd_m) }}M over $11,398.0M, all of it traced to four dated movements</div></div>
+ <div class="stat"><div class="k">Traced to a named contract</div>
+  <div class="v">{{ attribution.attributed_pct }}%</div>
+  <div class="n">Up from {{ attribution.improved_from_pct }}% in one pass, by using the obligation record in place of announcements</div></div>
+ <div class="stat"><div class="k">Schedule variance</div>
+  <div class="v">{{ program.schedule_variance_months }} mo</div>
+  <div class="n">FY2013 budget showed September 2022 delivery. FY2026 shows March 2027</div></div>
+</div>
+
+<div class="brief-cols">
+ <div>
+  <h3>Say it, with this basis</h3>
+  <ul class="brief-list brief-ok">
+   <li><span class="say">The FY2027 budget puts CVN-79 at ${{ "{:,.3f}".format(total) }}M.</span>
+    <p>It decomposes exactly two ways: by cost category and by funding stream, each closing to a
+     residual of {{ "%.3f"|format(cost.residual + 0) }}.</p>
+    <span class="brief-basis">Basis: {{ program.total_source }} · <a href="/position">Position</a> · <a href="/cost">Cost composition</a></span></li>
+   <li><span class="say">That is ${{ "{:,.0f}".format(program.above_cap_usd_m) }}M ({{ program.above_cap_pct }}%) above the
+     $11,398.0M statutory cap, and four dated movements account for all of it.</span>
+    <p>Only one of the four, the $1.3 billion August 2021 contract overrun, is cost growth in the
+     ordinary sense.</p>
+    <span class="brief-basis">Basis: 10 U.S.C. 8692 and the cap history · <a href="/baseline">Estimate history and caps</a></span></li>
+   <li><span class="say">Delivery moved {{ program.schedule_variance_months }} months, from September 2022 to {{ program.delivery }}.</span>
+    <p>Preliminary acceptance was on {{ program.preliminary_acceptance }}; delivery is planned for {{ program.delivery }} and completion of fitting out for {{ program.cfo }}.</p>
+    <span class="brief-basis">Basis: FY2013 and FY2026 budget submissions, as stated by CRS RS20643 · <a href="/kennedy">The ship</a></span></li>
+   <li><span class="say">{{ attribution.attributed_pct }}% of the hull traces to a named contract record.</span>
+    <p>The two HII prime contracts alone are {{ contracts.combined_share_of_hull }}% of the hull
+     (${{ "{:,.0f}".format(contracts.combined_usd_m) }}M obligated). The other
+     {{ attribution.residual_pct }}% has no public contract record; the largest block is the nuclear
+     propulsion plant ({{ ui.code("G22") }}).</p>
+    <span class="brief-basis">Basis: {{ ui.code("FPDS") }} obligation records · <a href="/cost">Cost composition</a></span></li>
+  </ul>
+ </div>
+
+ <div>
+  <h3 id="hold-h">Hold it, for this reason</h3>
+  <ul class="brief-list brief-hold">
+   <li><span class="say">Do not call ${{ "{:,.0f}".format(held_clb) }}M the new cost baseline.</span>
+    <p>The FY2027 {{ ui.code("MSAR") }} prints it as a December 2025 increase, but the notification itself
+     is not in hand and the same figure has been CVN-80's baseline since August 2023. Until a person
+     confirms it, ${{ "{:,.0f}".format(clb) }}M stands. The answer decides whether the ship is
+     ${{ "{:,.2f}".format(total - clb) }}M over its baseline or ${{ "{:,.2f}".format(held_clb - total) }}M under it.</p>
+    <span class="brief-basis">Held: {{ ui.code("E-17") }} · rule {{ ui.code("CAP-05") }} · request with OUSD(C) FMO</span></li>
+   <li><span class="say">Do not quote one number as "the cost cap".</span>
+    <p>Three ceilings are current and each is right for its purpose: the $11,398.0M statutory cap, the
+     ${{ "{:,.0f}".format(clb) }}M SECNAV Cost Limitation Baseline, and the ${{ "{:,.3f}".format(total) }}M budget
+     total. A brief that shows one as "the cap" is wrong for the other two readers.</p>
+    <span class="brief-basis">Variance {{ ui.code("E-1") }} · <a href="/position">Position</a></span></li>
+   <li><span class="say">Do not state what the shipbuilder has been paid.</span>
+    <p>Award-level outlays cover {{ contracts.outlay_coverage_pct }}% of the
+     ${{ "{:,.0f}".format(contracts.combined_usd_m) }}M obligated on the two primes, so public data
+     cannot show payments. This is the {{ ui.code("FBwT") }} weakness showing in the public record.</p>
+    <span class="brief-basis">Gap {{ ui.code("G25") }} · needs DFAS Columbus or Navy FMO</span></li>
+  </ul>
+ </div>
+</div>
+
+</section>
+
+<section class="card" style="margin-top:1rem" aria-labelledby="dec-h">
+ <h2 id="dec-h" class="step-h"><span class="n">3</span>Act on what is still open</h2>
+ <p class="cap">{{ gaps.open }} questions still stand between the published figures and a number you can
+  defend. These are the top three, ranked by dollars at stake, how little is known and how easily each can
+  be closed. {{ gaps.free_now|length }} of the {{ gaps.open }} need no special access.</p>
+ <table class="decide">
+  <thead><tr><th>Gap</th><th>Question</th><th>Who can close it</th><th class="num">Exposure</th><th>How</th></tr></thead>
+  <tbody>
+  {% for r in decide %}
+  <tr>
+   <td>{{ ui.code(r.id) }}</td>
+   <td><a href="/gaps#{{ r.id }}">{{ r.title }}</a></td>
+   <td>{{ r.executor }}</td>
+   <td class="num">{% if r.exposure_usd_m %}${{ "{:,.0f}".format(r.exposure_usd_m) }}M{% else %}-{% endif %}</td>
+   <td>{{ how.get(r.closability, r.closability) }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+ </table>
+ <ul class="next">
+  <li>See every open question and the office that can close it in the <a href="/gaps">Gap register</a>,
+   where each gap also has a button that starts an agent investigation.</li>
+  <li>If you hold one of those offices, decide the items routed to your role in the <a href="/work">Work queue</a>.</li>
+  <li>If you know an answer, record it on <a href="/insight">Answer a question</a>. It enters as a lead for review, with your name.</li>
+ </ul>
+</section>
+
+<section class="card" style="margin-top:1rem" aria-labelledby="tools-h">
+ <h2 id="tools-h" class="step-h"><span class="n">4</span>Use the tools</h2>
+ <p class="cap">The pages above read from the same records the agents and MCP servers use. These four put
+  them to work on your own question.</p>
+ <div class="tools">
+  <article class="tool">
+   <h3>Ask the evidence</h3>
+   <p>Ask in plain words. The agent calls the docs, ops and One Hub MCP servers, names the server behind each step, and cites what each figure rests on.</p>
+   <div class="links">
+    <a href="/ask?q={{ 'Why are there three different cost caps, and which applies to what?'|urlencode }}">Why three cost caps?</a>
+    <a href="/ask?q={{ 'What does gap G22 block, and who could close it?'|urlencode }}">What does G22 block?</a>
+   </div>
+  </article>
+  <article class="tool">
+   <h3>Check brief readiness</h3>
+   <p>A specialist agent counts which CVN-79 figures tie to source records and drafts what is still
+    missing. Nothing is saved until a person applies it.</p>
+   <div class="links"><a href="/mission">Open Brief readiness</a></div>
+  </article>
+  <article class="tool">
+   <h3>Filter and export the records</h3>
+   <p>Every contract action, exhibit table, collection request and lead, with totals and a download.</p>
+   <div class="links"><a href="/explore">Open the Detail table</a></div>
+  </article>
+  <article class="tool">
+   <h3>See how it carries further</h3>
+   <p>The same servers and agents applied to the Ford class, the F-35 and 59 more programs, and how
+    each piece was built and tested.</p>
+   <div class="links"><a href="/impact">Impact</a><a href="/stack">The stack</a></div>
+  </article>
+ </div>
+</section>
+
+<p class="src" style="margin-top:1rem"><b>Sources</b> {{ program.total_source }} · {{ cost.source }} ·
+ builder {{ program.builder }}, CAGE {{ program.cage }}. Nothing on this page is cleared as a reported figure
+ until the cited source is pulled and its as-of date recorded.</p>
+{% endblock %}

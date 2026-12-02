@@ -1,0 +1,16 @@
+# Use this file in place of app/requirements.txt only when the app build fails
+# because the pinned versions cannot be installed from the package index that
+# Advana FM allows.
+#
+# It lists nothing on purpose. A pip-based Databricks App starts with fastapi,
+# uvicorn, flask (which brings jinja2) and databricks-sdk already installed,
+# and the front UI imports nothing else. With no requirement lines the build
+# makes no call to a package index.
+#
+# Tested on 2026-12-01 against fastapi 0.115.0, uvicorn 0.30.6 and
+# databricks-sdk 0.33.0, the versions Databricks documents as pre-installed:
+# every page and API route returned 200 in files mode.
+#
+# Check after deploying: the app's Environment tab lists the installed
+# packages. If fastapi or jinja2 is missing there, this file cannot be used
+# and the packages must come from the internal index or from wheel files.

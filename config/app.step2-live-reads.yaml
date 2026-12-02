@@ -1,0 +1,52 @@
+# Air Carrier front center. Advana FM step 2 of 3: live reads.
+#
+# Pages still render from the JSON shipped in data/ (DATA_BACKEND stays files).
+# What changes: the detail table, the specialist runs and the Ask agent read
+# the backend tables live through one SQL warehouse. Nothing is written.
+#
+# Use this file only when backend/00_backend_probe.py reports that a SQL
+# warehouse can read the backend tables (probe ids WH-01 and WH-03 PASS).
+#
+# Three values to fill in. All three come from the probe report.
+#
+#   AIRCARRIER_CATALOG   hive_metastore while the tables are in the workspace
+#                        Hive metastore. The Unity Catalog catalog name after
+#                        the tables move. This is the only line that changes
+#                        at the Unity Catalog cutover.
+#   AIRCARRIER_SCHEMA    the Hive database or Unity Catalog schema.
+#   DATABRICKS_WAREHOUSE_ID   the warehouse id (16 hex characters).
+#
+# The warehouse id is written as a plain value on purpose. `valueFrom:
+# sql-warehouse` works only when the deployment declares an app resource with
+# the key sql-warehouse, and binding that resource needs Can manage on the
+# warehouse for whoever deploys. If the pipeline's deploy identity does not
+# have it, use the plain value below and have a warehouse manager grant the
+# app's service principal Can use on the warehouse directly.
+#
+# Grants the app's service principal needs for this step (read only):
+#   Unity Catalog:   USE CATALOG, USE SCHEMA, SELECT on each table in
+#                    backend/BACKEND_CONTRACT.md section 2.
+#   Hive metastore:  USAGE on the database, SELECT and READ_METADATA on each
+#                    of the same tables.
+# Check: open <app-url>/api/live. "live": true means it worked. Otherwise the
+# "reason" field holds the error the warehouse returned.
+command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+env:
+  - name: AIRCARRIER_DATA_BACKEND
+    value: files
+  - name: AIRCARRIER_CATALOG
+    value: hive_metastore
+  - name: AIRCARRIER_SCHEMA
+    value: REPLACE_WITH_SCHEMA
+  - name: AIRCARRIER_STORE_PREFIX
+    value: aircarrier_
+  - name: DATABRICKS_WAREHOUSE_ID
+    value: REPLACE_WITH_WAREHOUSE_ID
+  # - name: DATABRICKS_WAREHOUSE_ID      # only if the deployment declares the resource
+  #   valueFrom: sql-warehouse
+  - name: AIRCARRIER_SI_PERSIST
+    value: memory
+  - name: AIRCARRIER_SI_MODELS
+    value: "off"
+  - name: AIRCARRIER_ASK_VIA_MCP
+    value: "0"
